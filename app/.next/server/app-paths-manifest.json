@@ -1,0 +1,7 @@
+{
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/new-order/page": "app/new-order/page.js",
+  "/orders/page": "app/orders/page.js",
+  "/my-shift/page": "app/my-shift/page.js",
+  "/customer-screen/page": "app/customer-screen/page.js"
+}

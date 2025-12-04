@@ -1,0 +1,90 @@
+﻿{
+    "name":  "refocus-pos",
+    "version":  "0.1.0",
+    "description":  "Refocus POS вЂ” CRM Рё РєР°СЃСЃРѕРІРѕРµ РїСЂРёР»РѕР¶РµРЅРёРµ РґР»СЏ СЃРµС‚Рё РѕРїС‚РёРє",
+    "author":  "Refocus Team",
+    "license":  "MIT",
+    "private":  true,
+    "main":  "electron/dist/main.js",
+    "scripts":  {
+                    "dev":  "next dev",
+                    "clean":  "powershell -NoProfile -Command \"if (Test-Path .\\.next) { Remove-Item .\\.next -Recurse -Force }; if (Test-Path .\\electron\\dist) { Remove-Item .\\electron\\dist -Recurse -Force }; if (Test-Path .\\dist_installer) { Remove-Item .\\dist_installer -Recurse -Force }\"",
+                    "build:web":  "set NEXT_TELEMETRY_DISABLED=1\u0026\u0026 next build",
+                    "build:electron":  "tsc -p tsconfig.electron.json",
+                    "build":  "npm run build:web \u0026\u0026 npm run build:electron",
+                    "electron":  "electron .",
+                    "serve:standalone":  "node ./.next/standalone/server.js",
+                    "dist":  "npm run build \u0026\u0026 electron-builder",
+                    "dist:clean":  "npm run clean \u0026\u0026 npm run dist"
+                },
+    "dependencies":  {
+                         "@supabase/supabase-js":  "^2.45.3",
+                         "lucide-react":  "^0.545.0",
+                         "next":  "15.5.4",
+                         "react":  "18.3.1",
+                         "react-dom":  "18.3.1",
+                         "react-hot-toast":  "^2.6.0",
+                         "react-imask":  "^7.6.1"
+                     },
+    "devDependencies":  {
+                            "@tailwindcss/postcss":  "^4.1.14",
+                            "@types/electron":  "^1.6.10",
+                            "@types/node":  "^20.14.10",
+                            "@types/react":  "^18.3.10",
+                            "@types/react-dom":  "^18.3.5",
+                            "autoprefixer":  "^10.4.21",
+                            "electron":  "^31.3.0",
+                            "electron-builder":  "^24.13.3",
+                            "postcss":  "^8.5.6",
+                            "tailwindcss":  "^4.1.14",
+                            "typescript":  "^5.6.3"
+                        },
+    "build":  {
+                  "appId":  "com.refocus.pos",
+                  "productName":  "Refocus POS",
+                  "directories":  {
+                                      "output":  "dist_installer",
+                                      "buildResources":  "assets"
+                                  },
+                  "files":  [
+                                "electron/dist/**/*",
+                                "public/**/*",
+                                ".next/standalone/**/*",
+                                ".next/static/**/*",
+                                "runtime/**/*",
+                                "package.json"
+                            ],
+                  "extraResources":  [
+                                         {
+                                             "from":  "runtime/",
+                                             "to":  "runtime/",
+                                             "filter":  [
+                                                            "**/*"
+                                                        ]
+                                         }
+                                     ],
+                  "asar":  false,
+                  "npmRebuild":  false,
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "nsis",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "icon":  "assets/icon.ico",
+                              "artifactName":  "Refocus POS-Setup-${version}.exe"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowElevation":  true,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "Refocus POS",
+                               "runAfterFinish":  true
+                           }
+              }
+}

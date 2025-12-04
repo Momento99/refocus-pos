@@ -1,0 +1,57 @@
+/* app/globals.css — Tailwind v3 (классика) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* База */
+:root { --bg-a: 248 250 252; }
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  @apply text-slate-900;
+  background: rgb(var(--bg-a) / 1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Формы */
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  @apply w-full rounded-xl border border-slate-300 bg-white text-slate-900
+         placeholder:text-slate-400 focus:outline-none focus:ring-2
+         focus:ring-indigo-400/70 px-3 py-2;
+}
+
+button { @apply select-none; }
+
+/* Декор */
+.card-gradient {
+  background-image:
+    radial-gradient(1200px 320px at 10% -10%, rgba(80, 160, 255, 0.06), transparent 60%),
+    radial-gradient(900px 260px at 110% 120%, rgba(34, 197, 94, 0.05), transparent 60%);
+  background-blend-mode: soft-light;
+}
+
+.brand-anim {
+  background:
+    radial-gradient(80% 120% at -10% -20%, #1A284E, transparent 60%),
+    radial-gradient(90% 130% at 110% 120%, #4F9DF6, transparent 60%);
+  background-color: #2C4BA5;
+}
+
+/* Шрифт KIONA */
+@font-face{
+  font-family: "Kiona";
+  src: url("/fonts/Kiona.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.font-kiona { font-family: "Kiona", system-ui, sans-serif; }

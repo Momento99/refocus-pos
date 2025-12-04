@@ -1,0 +1,38 @@
+appId: com.refocus.pos
+productName: Refocus POS
+
+directories:
+  output: dist_installer
+  buildResources: build
+
+asar: true
+
+files:
+  - package.json
+  - electron/**/*
+  - .next/standalone/**/*        # сервер Next в режиме standalone
+  - .next/static/**/*            # статика Next
+  - public/**/*                  # твои публичные файлы (логотипы и т.п.)
+
+extraResources:
+  # Кладём node.exe, чтобы запускать standalone сервер в проде
+  - from: runtime/node-win-x64
+    to: runtime/node-win-x64
+    filter:
+      - node.exe
+
+win:
+  target:
+    - nsis
+  artifactName: "${productName}-Setup-${version}.exe"
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: false
+
+publish:
+  provider: generic
+  url: "https://hbvuwnzemdifaapktaol.supabase.co/storage/v1/object/public/refocus-updates"
+

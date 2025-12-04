@@ -1,0 +1,95 @@
+{
+  "name": "refocus-pos",
+  "version": "0.1.0",
+  "description": "Refocus POS — CRM и кассовое приложение для сети оптик",
+  "author": "Refocus Team",
+  "license": "MIT",
+  "private": true,
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "dev": "next dev",
+    "build:web": "next build && if not exist .next\\standalone\\.next\\static mkdir .next\\standalone\\.next\\static && xcopy .next\\static .next\\standalone\\.next\\static /E /I /Y >NUL && if exist public xcopy public .next\\standalone\\public /E /I /Y >NUL",
+    "start:web": "next start -p 3000",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:web && npm run build:electron",
+    "preelectron": "node -e \"const fs=require('fs');process.exit(fs.existsSync('.next/standalone/server.js')?0:1)\" || npm run build",
+    "electron": "electron .",
+    "electron:dev": "concurrently -k \"next dev\" \"wait-on http://localhost:3000 && cross-env NODE_ENV=development electron .\"",
+    "electron:prod": "cross-env NODE_ENV=production electron .",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "clean": "rmdir /s /q .next node_modules 2>nul & del /q package-lock.json 2>nul"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.3",
+    "electron-updater": "^6.6.2",
+    "lucide-react": "^0.545.0",
+    "next": "15.5.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hot-toast": "^2.6.0",
+    "react-imask": "^7.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.10",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "electron-is-dev": "^3.0.1",
+    "get-port": "^7.1.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "com.refocus.pos",
+    "productName": "Refocus POS",
+    "directories": {
+      "output": "dist_installer",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/dist/**/*",
+      "public/**/*",
+      ".next/standalone/**/*",
+      ".next/static/**/*",
+      "runtime/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime/",
+        "to": "runtime/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": false,
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico",
+      "artifactName": "Refocus POS-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Refocus POS"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://hbvuwnzemdifaapktaol.supabase.co/storage/v1/object/public/refocus-updates"
+      }
+    ]
+  }
+}
